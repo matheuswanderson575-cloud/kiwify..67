@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Elegante</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        preto: '#0A0A0F',
+                        'preto-claro': '#14141B',
+                        dourado: '#D4AF37',
+                        prata: '#C0C0C0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-sombra {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            }
+            .borda-dourada {
+                border: 1px solid rgba(212, 175, 55, 0.3);
+            }
+            .card-hover {
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .btn-animado {
+                transition: all 0.3s ease;
+            }
+            .gradiente-fundo {
+                background: radial-gradient(circle at top, #1a1a24 0%, #0A0A0F 70%);
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-preto text-prata font-sans min-h-screen gradiente-fundo">
+    <!-- Cabeçalho -->
+    <header class="py-10 px-4 text-center">
+        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dourado text-sombra mb-3">EXCLUSIVIDADE & QUALIDADE</h1>
+        <p class="text-lg max-w-2xl mx-auto opacity-80">Seleção especial de produtos premium para você</p>
+        <div class="w-24 h-1 bg-dourado/60 mx-auto mt-6 rounded-full"></div>
+    </header>
+
+    <!-- Seção Produtos -->
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        <div class="grid md:grid-cols-2 gap-10">
+            
+            <!-- Produto 1 -->
+            <div class="bg-preto-claro/70 borda-dourada rounded-2xl p-8 card-hover hover:scale-[1.03] hover:shadow-[0_0_25px_rgba(212,175,55,0.15)] hover:border-dourado/60">
+                <div class="w-full h-48 bg-gradient-to-br from-dourado/20 to-preto/40 rounded-xl mb-6 flex items-center justify-center">
+                    <i class="fa fa-gem text-6xl text-dourado/70"></i>
+                </div>
+                <h2 class="text-2xl font-semibold text-white mb-3">Produto Premium 1</h2>
+                <p class="opacity-75 mb-6 leading-relaxed">Design impecável, materiais selecionados e desempenho superior. Ideal para quem busca o melhor.</p>
+                <div class="text-dourado font-bold text-xl mb-6">R$ 197,00</div>
+                <a href="https://seu-link-aqui.com/produto1" target="_blank" rel="noopener noreferrer" 
+                   class="btn-animado block w-full bg-dourado hover:bg-[#b8962f] text-preto font-semibold py-3.5 px-6 rounded-lg text-center shadow-lg hover:shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                    <i class="fa fa-shopping-cart mr-2"></i> VER OFERTA
+                </a>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="bg-preto-claro/70 borda-dourada rounded-2xl p-8 card-hover hover:scale-[1.03] hover:shadow-[0_0_25px_rgba(212,175,55,0.15)] hover:border-dourado/60">
+                <div class="w-full h-48 bg-gradient-to-br from-prata/20 to-preto/40 rounded-xl mb-6 flex items-center justify-center">
+                    <i class="fa fa-cube text-6xl text-prata/70"></i>
+                </div>
+                <h2 class="text-2xl font-semibold text-white mb-3">Produto Premium 2</h2>
+                <p class="opacity-75 mb-6 leading-relaxed">Tecnologia avançada com acabamento refinado. A combinação perfeita de estilo e funcionalidade.</p>
+                <div class="text-dourado font-bold text-xl mb-6">R$ 247,00</div>
+                <a href="https://seu-link-aqui.com/produto2" target="_blank" rel="noopener noreferrer" 
+                   class="btn-animado block w-full bg-dourado hover:bg-[#b8962f] text-preto font-semibold py-3.5 px-6 rounded-lg text-center shadow-lg hover:shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+                    <i class="fa fa-shopping-cart mr-2"></i> VER OFERTA
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="text-center py-8 text-sm opacity-50 border-t border-prata/10">
+        <p>© 2026 • Todos os direitos reservados</p>
+    </footer>
+
+    <!-- Animação de entrada -->
+    <script>
+        document.querySelectorAll('div, h1, a').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                el.style.transition = 'all 0.7s ease-out';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 150);
+        });
+    </script>
+</body>
+</html>
